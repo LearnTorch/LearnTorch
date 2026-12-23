@@ -1,5 +1,6 @@
 #pragma once
 #include "block.h"
+#include "ops.h"
 #include <vector>
 #include <initializer_list>
 #include <stdexcept>

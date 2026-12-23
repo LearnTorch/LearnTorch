@@ -38,7 +38,7 @@ PYBIND11_MODULE(_learntorch, m) {
         .def("__truediv__", [](std::shared_ptr<Tensor> a, std::shared_ptr<Tensor> b) { return a / b; })
         .def("__truediv__", [](std::shared_ptr<Tensor> a, float val) { return a / val; })
         .def("__matmul__", [](std::shared_ptr<Tensor> a, std::shared_ptr<Tensor> b) { return matmul(a, b); })
-        .def("slice", &Tensor::slice, py::arg("start"), py::arg("end"))
+        .def("slice", &Tensor::slice, py::arg("start"), py::arg("end"), py::arg("keep_grad") = false)
         .def("__repr__", [](const Tensor &t) {
             std::string s = "Tensor(shape=[";
             auto shape = t.getShape();

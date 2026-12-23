@@ -178,7 +178,7 @@ shared_ptr<Tensor> Tensor::batch_view(int index, bool keep_dim) {
 }
 
 
-std::shared_ptr<Tensor> Tensor::slice(int start_idx, int end_idx) {
+std::shared_ptr<Tensor> Tensor::slice(int start_idx, int end_idx, bool keep_grad) {
     if(this->getDimension() < 1) {
         throw std::runtime_error("Tensor must have at least 1 dimension to slice");
     }
@@ -198,7 +198,12 @@ std::shared_ptr<Tensor> Tensor::slice(int start_idx, int end_idx) {
     
     view->total_size = element_vector_product(view->shape);
     
-    view->parents = {shared_from_this()};
+    // Without keep_grad the slice is detached from the graph, so no gradient reaches this tensor
+    if (keep_grad) {
+        view->parents = {shared_from_this()};
+        this->init_grad();
+        view->grad = this->grad->slice(start_idx, end_idx, false);
+    }
 
     return view;
 }

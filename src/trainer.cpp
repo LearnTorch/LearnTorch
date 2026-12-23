@@ -32,8 +32,8 @@ void Trainer::fit(std::shared_ptr<Tensor> x_train,
             int start_idx = b * batch_size;
             int end_idx = std::min(start_idx + batch_size, total_samples);
 
-            auto x_batch = x_train->slice(start_idx, end_idx);
-            auto y_batch = y_train->slice(start_idx, end_idx);
+            auto x_batch = x_train->slice(start_idx, end_idx, false);
+            auto y_batch = y_train->slice(start_idx, end_idx, false);
 
             // 1. Zero Grad everything
             optimizer->zero_grad();

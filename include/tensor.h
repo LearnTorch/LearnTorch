@@ -102,7 +102,7 @@ public:
     std::shared_ptr<Tensor> batch_view(int index, bool keep_dim);
 
     // slice a tensor by a start and end index
-    std::shared_ptr<Tensor> slice(int start_idx, int end_idx);
+    std::shared_ptr<Tensor> slice(int start_idx, int end_idx, bool keep_grad);
 
     // build a 3d view of a tensor
     std::shared_ptr<Tensor> view_to_3d(); 
